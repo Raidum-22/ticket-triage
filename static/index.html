@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ticket Triage Assistant</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js" defer></script>
+  <script src="/static/app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <h1>Ticket Triage Assistant</h1>
+      <p class="sub">Categorise, prioritise and route support tickets, with a drafted first reply.</p>
+    </div>
+    <span id="engine-badge" class="badge" title="Which engine classifies tickets">checking…</span>
+  </header>
+
+  <main>
+    <!-- 1. INPUT -->
+    <section class="panel" aria-labelledby="input-h">
+      <h2 id="input-h" class="section-label">Input: paste one ticket or upload a CSV batch</h2>
+      <div class="grid-2">
+        <div class="card">
+          <label for="ticket-text" class="field-label">Ticket text</label>
+          <textarea id="ticket-text" maxlength="5000"
+            placeholder="Hi, I was charged twice for my March subscription. Please refund one payment today, this is urgent. Order #10482"></textarea>
+          <div class="muted small" id="char-count">0 / 5,000 characters</div>
+          <div class="row">
+            <button id="btn-triage" class="btn primary" type="button">Triage ticket</button>
+            <button id="btn-sample" class="btn" type="button">Load sample tickets</button>
+            <button id="btn-clear" class="btn ghost" type="button">Clear all</button>
+          </div>
+        </div>
+        <div class="card">
+          <span class="field-label">Or upload a CSV</span>
+          <div id="dropzone" class="dropzone" tabindex="0" role="button" aria-label="Drop a CSV file here or press Enter to browse">
+            <strong>Drop tickets.csv here</strong>
+            <span class="muted small">columns: id, subject, body</span>
+            <span class="muted small">or press Enter / click to browse</span>
+            <input id="file-input" type="file" accept=".csv,text/csv" hidden>
+          </div>
+          <p class="muted small">Up to 100 tickets per upload. Each ticket is capped at 5,000 characters.</p>
+        </div>
+      </div>
+      <div id="status" class="status" role="status" aria-live="polite"></div>
+    </section>
+
+    <!-- 2. OUTPUT -->
+    <section class="panel" aria-labelledby="output-h">
+      <h2 id="output-h" class="section-label">Output: category, priority, team and a drafted reply for each ticket</h2>
+      <div class="grid-2">
+        <div class="card" id="result-card" aria-live="polite"></div>
+        <div class="card">
+          <h3>Ticket volume by category</h3>
+          <p class="muted small">Bars are split by urgency (P1 critical to P4 low). Follows the filters below.</p>
+          <div class="chart-wrap"><canvas id="chart" role="img" aria-label="Stacked bar chart of ticket volume by category and priority"></canvas></div>
+          <div id="chart-fallback"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. TABLE -->
+    <section class="panel" aria-labelledby="table-h">
+      <div class="table-head">
+        <h2 id="table-h" class="section-label">All triaged tickets <span id="count" class="muted"></span></h2>
+        <button id="btn-export" class="btn small-btn" type="button">Export CSV</button>
+      </div>
+      <div class="filters">
+        <label>Category <select id="f-category"></select></label>
+        <label>Priority <select id="f-priority"></select></label>
+        <label>Team <select id="f-team"></select></label>
+        <label>Sentiment <select id="f-sentiment"></select></label>
+        <label class="grow">Search <input id="f-q" type="search" placeholder="Search text or order #"></label>
+      </div>
+      <div class="table-wrap">
+        <table id="tickets-table">
+          <thead>
+            <tr><th>Ticket</th><th>Summary</th><th>Category</th><th>Priority</th><th>Sentiment</th><th>Route to</th><th>Engine</th></tr>
+          </thead>
+          <tbody id="tickets-body"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,21 @@
+id,subject,body,category,priority,sentiment,team
+L01,Food poisoning,My wife and I both got sick a few hours after eating the chicken wrap from order #72205. We had to visit a clinic. I want someone to call me today.,Other,P1,Frustrated,General Support
+L02,Wrong address on parcel,The courier delivered my parcel to my old address even though I updated it in my profile weeks ago. Order #38840.,Delivery,P3,Frustrated,Logistics Team
+L03,EMI option missing,I can't see the no-cost EMI option at checkout for my laptop order even though the product page lists it.,Billing,P3,Neutral,Payments Team
+L04,Someone used my wallet,"My wallet balance went from ₹3,200 to zero and I see three purchases I didn't make. I didn't share my PIN with anyone. Please investigate urgently.",Account,P1,Frustrated,Account Support
+L05,Do you deliver to my area?,"Hi, do you deliver to pincode 560103? The app says unavailable but my neighbour gets deliveries.",Delivery,P4,Neutral,Logistics Team
+L06,Login loop,After I enter my password the app takes me back to the login screen again. I've done this at least ten times. Same on the website.,Account,P2,Frustrated,Account Support
+L07,Discount missing on invoice,The invoice for order #29981 doesn't show the 15% festival discount I was promised on the website.,Billing,P3,Concerned,Payments Team
+L08,Item damaged,The glass bottle in my order #52310 arrived cracked and leaked over everything else in the box. Photos available.,Delivery,P3,Frustrated,Logistics Team
+L09,Great delivery speed,Just wanted to say the order arrived 10 minutes early and still hot. Thank you to the rider!,Other,P4,Positive,General Support
+L10,Can't verify my PAN,"I entered my PAN three times for KYC and it keeps saying 'details do not match'. The name is correct. Please help, I need to start investing this week.",Account,P2,Frustrated,Account Support
+L11,Rider never showed up,Order #44019 shows 'out for delivery' for 2 hours now. The rider's phone is switched off. I'm hungry and this is ridiculous.,Delivery,P3,Frustrated,Logistics Team
+L12,App won't open,"Since this morning the app opens to a white screen and closes. I'm on a Samsung Galaxy S21, app version 5.1.",Bug Report,P2,Frustrated,Engineering Team
+L13,Paid twice for pizza,I paid ₹649 for a pizza order and my bank shows two debits of ₹649. Only one order came through. Order #31877. Please reverse the extra one.,Billing,P2,Frustrated,Payments Team
+L14,Praise for agent Ravi,Your support agent Ravi was so patient and helpful on the phone today. Please pass on my thanks!,Other,P4,Positive,General Support
+L15,College project media inquiry,I'm writing a college project on food delivery apps. Is there a press or media contact I can email?,Other,P4,Neutral,General Support
+L16,Hyderabad launch request,Do you plan to launch in Hyderabad anytime soon? Many of my friends there would love this service.,Other,P4,Positive,General Support
+L17,Parcel stuck in Mumbai,Tracking says my parcel is in Mumbai since 6 days. I'm in Chennai. Is it lost? Order #91456,Delivery,P3,Concerned,Logistics Team
+L18,Phone box soaked in rain,The courier left my phone order outside my door in the rain and the box is soaked. I want to check that the phone is OK. Order #73301,Delivery,P3,Concerned,Logistics Team
+L19,Missing raita and lukewarm biryani,"My biryani arrived with the raita missing and the rice was lukewarm. Not a big deal, but wanted to flag it. Order #58214",Delivery,P3,Neutral,Logistics Team
+L20,Update name typo on account,I'd like to update the name on my account. I made a typo when I signed up.,Account,P4,Neutral,Account Support
